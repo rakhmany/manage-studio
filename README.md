@@ -82,12 +82,12 @@ Yang dilakukan integrasi V2:
 
 ## Checklist audit Google API (persiapan V2)
 
-- [ ] Homepage publik memuat nama aplikasi, fungsi, dan tautan Privacy Policy + Terms.
-- [ ] Privacy Policy menjelaskan data yang diakses, cara penggunaan, serta pernyataan Limited Use.
+- [x] Homepage publik memuat nama aplikasi, fungsi, dan tautan Privacy Policy + Terms.
+- [x] Privacy Policy menjelaskan data yang diakses, cara penggunaan, serta pernyataan Limited Use.
 - [x] Placeholder sudah diganti data asli.
 - [ ] Domain terverifikasi di Google Search Console (jika diperlukan untuk OAuth consent screen).
-- [ ] Kebijakan privasi dapat diakses tanpa login.
-- [ ] Halaman demo/penjelasan cara kerja fitur YouTube (untuk verifikasi OAuth).
+- [x] Kebijakan privasi dapat diakses tanpa login.
+- [x] Halaman demo/penjelasan cara kerja fitur YouTube (untuk verifikasi OAuth).
 
 Halaman publik untuk audit Google sudah lengkap (homepage + FAQ, privacy policy, terms, `youtube-data.html`).
 Aplikasi Studio kini berbentuk **CMS bersidebar** dengan modul inti **Kelola Konten**.
@@ -98,3 +98,11 @@ Aplikasi Studio kini berbentuk **CMS bersidebar** dengan modul inti **Kelola Kon
 - **V2 — Auto-upload YouTube (kode siap, menunggu aktivasi):** integrasi YouTube Data API via OAuth Google; aktifkan lewat `config.js` setelah audit lolos.
 - **V3 — Opsional auto IG Reels:** publikasi otomatis ke Instagram via Instagram Graph API (belum dikerjakan).
 - **CMS V1 (selesai):** sidebar Dashboard · Kelola Konten · Jadwal · Pengaturan.
+
+## Rencana migrasi Next.js (setelah audit + V2)
+
+- Tetap pakai situs statis (GitHub Pages) sampai audit Google API dan V2 selesai.
+- Repo tetap sama (`rakhmany/manage-studio`); kerjakan Next.js di branch terpisah, lalu pindah hosting ke Vercel saat cutover.
+- **PENTING saat migrasi:** buat branch `static-legacy` dari `main` untuk menyimpan situs statis lama, dan arahkan GitHub Pages ke branch itu sebelum `main` diganti ke Next.js.
+- Pindahkan `googleClientId` ke env Next.js; tambahkan origin Vercel/custom domain ke OAuth Client.
+- Perbarui domain di `privacy.html` dan README bila domain berubah; gunakan custom domain yang sama bila ingin menghindari verifikasi ulang.
