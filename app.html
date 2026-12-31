@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Studio CMS — Manage Studio</title>
+  <meta name="description" content="CMS Manage Studio: kelola konten, jadwal, dan pengaturan unggahan YouTube secara manual-terbantu." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">M</span>
+        Manage Studio
+      </a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="app.html" class="active">Studio</a>
+        <a href="youtube-data.html">Data YouTube</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Menu CMS">
+      <div class="sidebar-title">Menu CMS</div>
+      <button class="side-btn active" type="button" data-view="dashboard">
+        <span class="ic" aria-hidden="true">▦</span> Dashboard
+      </button>
+      <button class="side-btn" type="button" data-view="konten">
+        <span class="ic" aria-hidden="true">▤</span> Kelola Konten
+      </button>
+      <button class="side-btn" type="button" data-view="jadwal">
+        <span class="ic" aria-hidden="true">🗓</span> Jadwal
+      </button>
+      <button class="side-btn" type="button" data-view="pengaturan">
+        <span class="ic" aria-hidden="true">⚙</span> Pengaturan
+      </button>
+      <div class="sidebar-footer">
+        <span>Manage Studio · V1 manual-terbantu</span>
+        <a href="index.html">← Situs publik</a>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="app-main">
+      <!-- Dashboard -->
+      <section class="view" id="view-dashboard" aria-labelledby="dashboard-title">
+        <div class="page-head">
+          <div>
+            <h1 id="dashboard-title">Dashboard</h1>
+            <p>Ringkasan konten YouTube Anda di Manage Studio.</p>
+          </div>
+          <button class="btn btn-primary" type="button" data-action="add">+ Tambah konten</button>
+        </div>
+
+        <div class="dash-stats">
+          <div class="stat">
+            <div class="num" id="stat-total">0</div>
+            <div class="label">Total Konten</div>
+          </div>
+          <div class="stat">
+            <div class="num" id="stat-draft">0</div>
+            <div class="label">Draf</div>
+          </div>
+          <div class="stat">
+            <div class="num" id="stat-ready">0</div>
+            <div class="label">Siap Diunggah</div>
+          </div>
+          <div class="stat">
+            <div class="num" id="stat-uploaded">0</div>
+            <div class="label">Terunggah</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Konten terbaru</h2>
+              <p class="hint">Lima konten yang terakhir Anda tambahkan.</p>
+            </div>
+            <button class="btn btn-sm" type="button" data-goto="konten">Lihat semua →</button>
+          </div>
+          <div class="content-list" id="dash-recent" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Kelola Konten -->
+      <section class="view" id="view-konten" aria-labelledby="konten-title" hidden>
+        <div class="page-head">
+          <div>
+            <h1 id="konten-title">Kelola Konten</h1>
+            <p>Daftar seluruh konten: cari, filter, edit, salin metadata, dan ubah status.</p>
+          </div>
+          <button class="btn btn-primary" type="button" data-action="add">+ Tambah konten</button>
+        </div>
+
+        <div class="toolbar cms-toolbar">
+          <input type="search" id="search-input" placeholder="Cari judul, deskripsi, atau tag..." aria-label="Cari konten" />
+          <select id="status-filter" aria-label="Filter status">
+            <option value="all">Semua status</option>
+            <option value="draft">Draf</option>
+            <option value="ready">Siap diunggah</option>
+            <option value="uploaded">Terunggah</option>
+          </select>
+          <select id="sort-select" aria-label="Urutkan">
+            <option value="newest">Terbaru</option>
+            <option value="title">Judul A–Z</option>
+            <option value="schedule">Jadwal terdekat</option>
+          </select>
+          <span class="spacer"></span>
+          <button class="btn btn-sm" type="button" id="open-yt-btn" title="Buka YouTube Studio di tab baru">YouTube Studio ↗</button>
+        </div>
+
+        <div class="list-meta" id="content-count">0 konten</div>
+        <div class="content-list" id="content-list" aria-live="polite"></div>
+      </section>
+
+      <!-- Jadwal -->
+      <section class="view" id="view-jadwal" aria-labelledby="jadwal-title" hidden>
+        <div class="page-head">
+          <div>
+            <h1 id="jadwal-title">Jadwal</h1>
+            <p>Konten terurut berdasarkan tanggal unggah yang Anda tetapkan.</p>
+          </div>
+          <button class="btn btn-primary" type="button" data-action="add">+ Tambah konten</button>
+        </div>
+        <div id="schedule-list" aria-live="polite"></div>
+      </section>
+
+      <!-- Pengaturan -->
+      <section class="view" id="view-pengaturan" aria-labelledby="pengaturan-title" hidden>
+        <div class="page-head">
+          <div>
+            <h1 id="pengaturan-title">Pengaturan</h1>
+            <p>Cadangan data, impor, dan informasi aplikasi.</p>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-bottom: 16px">
+          <h2>Data &amp; cadangan</h2>
+          <p class="hint">Semua data tersimpan lokal di browser perangkat ini (localStorage).</p>
+          <div class="settings-actions">
+            <button class="btn" type="button" id="export-btn">Ekspor JSON</button>
+            <button class="btn" type="button" id="import-btn">Impor JSON</button>
+            <input type="file" id="import-input" accept="application/json,.json" hidden />
+            <button class="btn btn-danger" type="button" id="clear-btn">Hapus semua data</button>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-bottom: 16px">
+          <h2>Koneksi YouTube <span class="phase-tag future" style="vertical-align: middle">V2 · setelah audit</span></h2>
+          <p class="hint">Setelah audit Google API lolos dan <code>config.js</code> diisi, hubungkan akun YouTube untuk mengunggah otomatis. Di V1 Anda tetap mengunggah manual lewat tombol YouTube Studio.</p>
+          <div class="yt-connect-row">
+            <div>
+              <div class="yt-status" id="yt-connect-status">Belum terhubung.</div>
+              <div class="yt-channel" id="yt-channel-name"></div>
+            </div>
+            <div class="settings-actions">
+              <button class="btn btn-primary" type="button" id="yt-connect-btn">Hubungkan YouTube</button>
+              <button class="btn" type="button" id="yt-disconnect-btn" hidden>Putuskan</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Tentang aplikasi</h2>
+          <p class="hint">Manage Studio V1 — manual-terbantu. Anda menyiapkan konten di sini lalu mengunggahnya manual ke YouTube Studio. Auto-upload YouTube hadir di V2 setelah audit Google API lolos.</p>
+          <div class="settings-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="youtube-data.html">Penggunaan Data YouTube</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: form tambah/edit konten -->
+  <div class="modal-backdrop" id="item-modal" role="dialog" aria-modal="true" aria-labelledby="item-modal-title">
+    <div class="modal wide">
+      <h3 id="item-modal-title">Tambah konten</h3>
+      <p id="item-modal-desc">Isi metadata, pilih thumbnail, dan atur jadwal.</p>
+
+      <form id="item-form" novalidate>
+        <div class="field">
+          <label for="title">Judul <span aria-hidden="true" style="color: var(--accent-2)">*</span></label>
+          <input id="title" name="title" type="text" maxlength="100" placeholder="Judul video" required />
+          <div class="counter" id="title-counter">0 / 100</div>
+        </div>
+
+        <div class="field">
+          <label for="description">Deskripsi</label>
+          <textarea id="description" name="description" maxlength="5000" placeholder="Deskripsi video, tautan, dan catatan lainnya..."></textarea>
+          <div class="counter" id="description-counter">0 / 5000</div>
+        </div>
+
+        <div class="field">
+          <label for="tags">Tag (pisahkan dengan koma)</label>
+          <input id="tags" name="tags" type="text" placeholder="tutorial, produktivitas, youtube" />
+          <div class="counter" id="tags-counter">0 / 500</div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="visibility">Visibilitas</label>
+            <select id="visibility" name="visibility">
+              <option value="private">Private</option>
+              <option value="unlisted">Unlisted</option>
+              <option value="public">Public</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="scheduled">Jadwal unggah</label>
+            <input id="scheduled" name="scheduled" type="datetime-local" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="thumbnail">Thumbnail (opsional)</label>
+          <input id="thumbnail" name="thumbnail" type="file" accept="image/*" />
+          <div class="counter" id="thumb-status" style="text-align:left">Belum ada thumbnail</div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" id="submit-btn">Tambah ke antrean</button>
+          <button class="btn btn-ghost" type="button" id="cancel-edit-btn">Batal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: tandai sudah diunggah -->
+  <div class="modal-backdrop" id="upload-modal" role="dialog" aria-modal="true" aria-labelledby="upload-modal-title">
+    <div class="modal">
+      <h3 id="upload-modal-title">Tandai sudah diunggah</h3>
+      <p id="upload-modal-desc">Tempel tautan video YouTube (opsional) agar mudah dibuka kembali.</p>
+      <div class="field">
+        <label for="upload-url">Tautan video</label>
+        <input id="upload-url" type="url" placeholder="https://youtu.be/..." />
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="button" id="upload-confirm-btn">Simpan</button>
+        <button class="btn btn-ghost" type="button" id="upload-cancel-btn">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: unggah otomatis ke YouTube (V2) -->
+  <div class="modal-backdrop" id="auto-upload-modal" role="dialog" aria-modal="true" aria-labelledby="auto-upload-title">
+    <div class="modal wide">
+      <h3 id="auto-upload-title">Unggah otomatis ke YouTube</h3>
+      <p id="auto-upload-desc">Pilih berkas video dari perangkat Anda. Video akan diunggah ke channel yang terhubung sesuai metadata konten ini.</p>
+      <div class="auto-summary" id="auto-upload-summary"></div>
+      <div class="field">
+        <label for="video-file">Berkas video</label>
+        <input id="video-file" type="file" accept="video/*" />
+        <div class="counter" id="video-file-status" style="text-align:left">Belum ada berkas dipilih</div>
+      </div>
+      <div class="upload-progress" id="upload-progress-wrap" hidden>
+        <div class="upload-progress-track"><div class="upload-progress-fill" id="upload-progress-fill"></div></div>
+        <div class="upload-progress-text" id="upload-progress-text">0%</div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="button" id="auto-upload-start-btn">Mulai unggah</button>
+        <button class="btn btn-ghost" type="button" id="auto-upload-cancel-btn">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Yudaz Aulia Rakhman · Manage Studio</span>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="youtube-data.html">Data YouTube</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

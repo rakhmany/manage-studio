@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Penggunaan Data YouTube — Manage Studio</title>
+  <meta name="description" content="Penjelasan bagaimana Manage Studio menggunakan (dan tidak menggunakan) data dari YouTube API Services." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">M</span>
+        Manage Studio
+      </a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="app.html">Studio</a>
+        <a href="youtube-data.html" class="active">Data YouTube</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="legal">
+    <h1>Penggunaan Data YouTube</h1>
+    <p class="updated">Halaman ini menjelaskan hubungan Manage Studio dengan layanan YouTube API Services untuk keperluan audit Google.</p>
+
+    <div class="callout">
+      Rilis V1 belum memanggil YouTube API; bagian V2 menjelaskan rencana integrasi yang akan diaudit.
+    </div>
+
+    <h2>Ringkasan</h2>
+    <p>Manage Studio adalah aplikasi web untuk membantu kreator menyiapkan, menjadwalkan, dan mengelola unggahan konten YouTube. Pada rilis <strong>V1 (manual-terbantu)</strong>, aplikasi <strong>tidak meminta akses akun Google</strong> dan <strong>tidak memanggil YouTube API</strong> — seluruh data tersimpan lokal di browser pengguna.</p>
+    <p>Pada rilis <strong>V2 (rencana setelah audit)</strong>, Manage Studio akan terhubung ke akun YouTube milik pengguna melalui OAuth 2.0 untuk mengunggah video atas permintaan pengguna.</p>
+
+    <h2>Izin Google yang diminta (V2)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Scope</th><th>Tujuan</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>youtube.upload</code></td>
+            <td>Mengunggah video ke channel milik pengguna atas permintaan eksplisit pengguna.</td>
+          </tr>
+          <tr>
+            <td><code>youtube.readonly</code></td>
+            <td>Membaca informasi channel dan video milik pengguna (judul, status, jadwal) untuk ditampilkan di aplikasi.</td>
+          </tr>
+          <tr>
+            <td><code>openid</code>, <code>email</code>, <code>profile</code></td>
+            <td>Masuk dengan Google: nama dan alamat email untuk identitas akun di aplikasi.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Apa yang kami lakukan dengan data YouTube</h2>
+    <ul>
+      <li>Menyimpan metadata konten yang Anda siapkan agar dapat dikelola kembali.</li>
+      <li>Mengunggah video dan/atau thumbnail ke channel Anda hanya saat Anda menekan tombol unggah dan memberi izin.</li>
+      <li>Menampilkan daftar video dan statusnya di dalam aplikasi.</li>
+    </ul>
+
+    <h2>Apa yang tidak kami lakukan</h2>
+    <ul>
+      <li>Kami <strong>tidak menjual</strong> data pengguna kepada pihak mana pun.</li>
+      <li>Kami tidak menggunakan data YouTube untuk iklan, profiling, atau melatih model AI.</li>
+      <li>Kami tidak mengunggah, mengubah, atau menghapus video tanpa permintaan eksplisit Anda.</li>
+      <li>Kami tidak mengakses channel atau akun lain di luar akun yang Anda izinkan.</li>
+      <li>Kami tidak pernah meminta atau menyimpan kata sandi akun Google Anda.</li>
+      <li>Kami tidak mentransfer data kepada pihak ketiga kecuali diperlukan untuk menyediakan fitur yang Anda minta atau diwajibkan hukum.</li>
+    </ul>
+
+    <h2>Alur otorisasi (V2)</h2>
+    <div class="steps" style="margin: 16px 0">
+      <div class="step">
+        <span class="step-num">1</span>
+        <h3>Hubungkan akun</h3>
+        <p>Anda menekan "Hubungkan YouTube" dan diarahkan ke layar persetujuan resmi Google.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <h3>Beri izin</h3>
+        <p>Anda menyetujui scope yang ditampilkan. Anda dapat membatalkan kapan saja.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <h3>Unggah atas permintaan</h3>
+        <p>Aplikasi menggunakan token akses untuk mengunggah konten yang Anda pilih.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">4</span>
+        <h3>Cabut kapan saja</h3>
+        <p>Anda dapat mencabut izin lewat setelan Akun Google atau menghubungi kami.</p>
+      </div>
+    </div>
+
+    <h2>Penghapusan data dan pencabutan izin</h2>
+    <ul>
+      <li>Cabut akses aplikasi di <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account Permissions</a>.</li>
+      <li>Hapus konten satu per satu di aplikasi Studio, atau minta penghapusan seluruh data melalui yudazrakhman.apple@gmail.com.</li>
+      <li>Kami memproses permintaan penghapusan dalam 30 hari.</li>
+    </ul>
+
+    <h2>Kepatuhan</h2>
+    <p>Penggunaan data yang diterima dari Google API oleh Manage Studio mematuhi <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, termasuk ketentuan <strong>Limited Use</strong>. Penggunaan layanan YouTube tunduk pada <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a> dan <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>. Lihat juga <a href="privacy.html">Privacy Policy</a> dan <a href="terms.html">Terms of Service</a> kami.</p>
+
+    <h2>Kontak</h2>
+    <p>Pertanyaan tentang penggunaan data YouTube dapat dikirim ke yudazrakhman.apple@gmail.com (Yudaz Aulia Rakhman).</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Yudaz Aulia Rakhman · Manage Studio</span>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="youtube-data.html">Data YouTube</a>
+        <a href="mailto:yudazrakhman.apple@gmail.com">yudazrakhman.apple@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
