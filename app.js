@@ -864,7 +864,11 @@
   }
 
   function updateYouTubeUi() {
+    const phaseTag = $('yt-phase-tag');
+    const hint = $('yt-connect-hint');
     if (!isGoogleConfigured()) {
+      if (phaseTag) phaseTag.textContent = 'V2 · setelah audit';
+      if (hint) hint.textContent = 'Setelah audit Google API lolos dan config.js diisi, hubungkan akun YouTube untuk mengunggah otomatis. Di V1 Anda tetap mengunggah manual lewat tombol YouTube Studio.';
       ytConnectStatus.textContent = 'Belum dikonfigurasi. Isi googleClientId dan aktifkan googleApiEnabled di config.js setelah audit Google lolos.';
       ytChannelName.textContent = '';
       ytConnectBtn.disabled = true;
@@ -872,6 +876,8 @@
       ytDisconnectBtn.hidden = true;
       return;
     }
+    if (phaseTag) phaseTag.textContent = 'V2 · pengujian';
+    if (hint) hint.textContent = 'V2 aktif dalam mode pengujian (sebelum audit). Hubungkan akun YouTube untuk mengunggah otomatis. Anda tetap bisa mengunggah manual lewat tombol YouTube Studio.';
     ytConnectBtn.disabled = false;
     const token = getToken();
     if (token) {
