@@ -79,6 +79,8 @@ Yang dilakukan integrasi V2:
 - Fallback manual **"Sudah diunggah"** tetap tersedia.
 
 > Catatan: unggah nyata belum diuji di sini karena butuh OAuth Client ID asli + persetujuan akun Google; jalur nonaktif, tampilan tombol, redirect saat belum terhubung, dan pembersihan token sudah diuji di browser.
+>
+> **Status (1 Jan 2027):** `googleClientId` sudah diisi dan `googleApiEnabled: true` untuk pengujian di OAuth consent screen mode *Testing*. Audit/verifikasi Google belum diajukan; tambahkan akun penguji sebagai **Test user** di Google Cloud Console sebelum menghubungkan YouTube.
 
 ## Checklist audit Google API (persiapan V2)
 

@@ -14,6 +14,6 @@
  * manual-terbantu dan tidak memuat skrip Google apa pun.
  */
 window.MANAGE_STUDIO_CONFIG = {
-  googleClientId: '',      // contoh: '1234567890-abc.apps.googleusercontent.com'
-  googleApiEnabled: false, // true hanya setelah audit Google API lolos
+  googleClientId: '622064701895-0hm4f0guqt4jltle7823s63tqfpsdg0i.apps.googleusercontent.com',
+  googleApiEnabled: true, // aktif untuk pengujian (OAuth consent screen masih Testing) sebelum audit lolos
 };
