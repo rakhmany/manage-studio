@@ -72,8 +72,10 @@ Yang dilakukan integrasi V2:
 
 - **Hubungkan YouTube** memakai Google Identity Services (OAuth 2.0 token model), scope minimum: `youtube.upload` + `youtube.readonly`.
 - Token hanya disimpan di `sessionStorage` (hilang saat tab ditutup); tombol **Putuskan** mencabut token via Google revoke.
-- Nama channel diambil dari `channels?part=snippet&mine=true`.
+- **Hubungkan YouTube** hanya berhasil untuk channel yang ada di `allowedChannelIds`; channel lain langsung diputus dan ditolak.
+- Nama dan ID channel diambil dari `channels?part=snippet&mine=true`.
 - **Unggah otomatis** untuk konten berstatus *Siap diunggah*: resumable upload ke `videos?uploadType=resumable` (metadata `snippet` + `status`), progres unggah, upload thumbnail via `thumbnails/set`, lalu status otomatis menjadi *Terunggah* dengan tautan `youtu.be/<id>`.
+- **Whitelist channel:** `allowedChannelIds` di `config.js` membatasi channel yang boleh terhubung. Saat ini hanya channel Magerib (`UCuX2nzniRNX4SMgkHOF-Hdw`, `@magerib`); kosongkan array untuk membuka ke semua channel saat publik. Channel lain yang mencoba terhubung akan ditolak dan tokennya dicabut.
 - Jadwal di masa depan dikirim sebagai `privacyStatus=private` + `publishAt`; jadwal yang sudah lewat diunggah dengan visibilitas yang dipilih tanpa `publishAt`.
 - Jika token kedaluwarsa/ditolak (HTTP 401), token dibersihkan dan pengguna diarahkan menghubungkan ulang.
 - Fallback manual **"Sudah diunggah"** tetap tersedia.

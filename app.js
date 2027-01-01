@@ -14,6 +14,7 @@
   const CONFIG = Object.assign({
     googleClientId: '',
     googleApiEnabled: false,
+    allowedChannelIds: [],
     apiBase: 'https://www.googleapis.com/youtube/v3',
     uploadBase: 'https://www.googleapis.com/upload/youtube/v3',
   }, (typeof window !== 'undefined' && window.MANAGE_STUDIO_CONFIG) || {});
@@ -931,9 +932,9 @@
             return;
           }
           saveToken(response.access_token, response.expires_in);
-          await refreshChannel();
+          const connected = await refreshChannel();
           updateYouTubeUi();
-          showToast('Akun YouTube terhubung.');
+          if (connected) showToast('Akun YouTube terhubung.');
         },
       });
       tokenClient.requestAccessToken({ prompt: '' });
@@ -956,31 +957,56 @@
     }
   }
 
+  function isChannelAllowed(channelId) {
+    const allowed = Array.isArray(CONFIG.allowedChannelIds)
+      ? CONFIG.allowedChannelIds.map((v) => String(v || '').trim()).filter(Boolean)
+      : [];
+    return allowed.length === 0 || allowed.includes(String(channelId || ''));
+  }
+
   async function refreshChannel() {
     const token = getToken();
-    if (!token) return;
+    if (!token) return false;
     try {
       const res = await fetch(CONFIG.apiBase + '/channels?part=snippet&mine=true', {
         headers: { Authorization: 'Bearer ' + token.access_token },
       });
       if (res.status === 401) {
         clearToken();
-        return;
+        return false;
       }
-      if (!res.ok) return;
+      if (!res.ok) return false;
       const data = await res.json();
       const first = data.items && data.items[0];
+      const id = first && first.id;
       const title = first && first.snippet && first.snippet.title;
-      channelInfo = title ? { title } : null;
-      if (channelInfo) {
-        try {
-          sessionStorage.setItem(CHANNEL_KEY, JSON.stringify(channelInfo));
-        } catch (err) {
-          // abaikan
-        }
+      if (!id) {
+        channelInfo = null;
+        return false;
       }
+      if (!isChannelAllowed(id)) {
+        clearToken();
+        channelInfo = null;
+        showToast('Akun YouTube ini tidak diizinkan. Aplikasi hanya mendukung channel yang terdaftar.');
+        try {
+          if (window.google && window.google.accounts && window.google.accounts.oauth2 && window.google.accounts.oauth2.revoke) {
+            window.google.accounts.oauth2.revoke(token.access_token, () => {});
+          }
+        } catch (err) {
+          // abaikan kegagalan revoke
+        }
+        return false;
+      }
+      channelInfo = { id, title: title || '' };
+      try {
+        sessionStorage.setItem(CHANNEL_KEY, JSON.stringify(channelInfo));
+      } catch (err) {
+        // abaikan
+      }
+      return true;
     } catch (err) {
       // kegagalan jaringan tidak mengganggu alur utama
+      return false;
     }
   }
 

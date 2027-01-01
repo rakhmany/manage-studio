@@ -15,4 +15,7 @@
 window.MANAGE_STUDIO_CONFIG = {
   googleClientId: '622064701895-0hm4f0guqt4jltle7823s63tqfpsdg0i.apps.googleusercontent.com',
   googleApiEnabled: true, // aktif untuk pengujian (OAuth consent screen masih Testing) sebelum audit lolos
+  // Whitelist channel YouTube: kosongkan [] untuk mengizinkan semua channel (mode publik).
+  // Saat ini dibatasi hanya untuk channel Magerib (@magerib).
+  allowedChannelIds: ['UCuX2nzniRNX4SMgkHOF-Hdw'],
 };
