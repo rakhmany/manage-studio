@@ -64,13 +64,13 @@ Langkah aktivasi:
 
 1. Google Cloud Console → aktifkan **YouTube Data API v3**.
 2. Buat **OAuth Client ID** (Web application); tambahkan origin situs (mis. `https://rakhmany.github.io` dan `http://localhost:8080` untuk uji lokal).
-3. OAuth consent screen → tambahkan scope: `openid`, `email`, `profile`, `youtube.upload`, `youtube.readonly`.
+3. OAuth consent screen → tambahkan scope: `youtube.upload`, `youtube.readonly` (tanpa scope identitas karena aplikasi tidak menampilkan email/nama akun Google).
 4. Isi `googleClientId` di `config.js` dan ubah `googleApiEnabled: true`.
 5. Selesaikan verifikasi/audit Google API, lalu uji koneksi di menu **Pengaturan → Koneksi YouTube**.
 
 Yang dilakukan integrasi V2:
 
-- **Hubungkan YouTube** memakai Google Identity Services (OAuth 2.0 token model), scope minimum: `youtube.upload` + `youtube.readonly` + identitas dasar.
+- **Hubungkan YouTube** memakai Google Identity Services (OAuth 2.0 token model), scope minimum: `youtube.upload` + `youtube.readonly`.
 - Token hanya disimpan di `sessionStorage` (hilang saat tab ditutup); tombol **Putuskan** mencabut token via Google revoke.
 - Nama channel diambil dari `channels?part=snippet&mine=true`.
 - **Unggah otomatis** untuk konten berstatus *Siap diunggah*: resumable upload ke `videos?uploadType=resumable` (metadata `snippet` + `status`), progres unggah, upload thumbnail via `thumbnails/set`, lalu status otomatis menjadi *Terunggah* dengan tautan `youtu.be/<id>`.
@@ -80,7 +80,7 @@ Yang dilakukan integrasi V2:
 
 > Catatan: unggah nyata belum diuji di sini karena butuh OAuth Client ID asli + persetujuan akun Google; jalur nonaktif, tampilan tombol, redirect saat belum terhubung, dan pembersihan token sudah diuji di browser.
 >
-> **Status (1 Jan 2027):** `googleClientId` sudah diisi dan `googleApiEnabled: true` untuk pengujian di OAuth consent screen mode *Testing*. Audit/verifikasi Google belum diajukan; tambahkan akun penguji sebagai **Test user** di Google Cloud Console sebelum menghubungkan YouTube.
+> **Status (1 Jan 2027):** `googleClientId` sudah diisi dan `googleApiEnabled: true` untuk pengujian di OAuth consent screen mode *Testing*. Uji koneksi dan unggah otomatis ke channel Magerib berhasil. Audit/verifikasi Google belum diajukan; sebelum publikasi, tambahkan **Test user** di Google Cloud Console dan ajukan OAuth verification + YouTube API audit.
 
 ## Checklist audit Google API (persiapan V2)
 

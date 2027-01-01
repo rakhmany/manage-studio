@@ -34,17 +34,16 @@
     <h2>1. Data yang kami kumpulkan</h2>
     <ul>
       <li><strong>Data konten:</strong> judul, deskripsi, tag, thumbnail, jadwal, visibilitas, status, dan tautan video yang Anda siapkan di aplikasi.</li>
-      <li><strong>Data akun Google (V2):</strong> nama, alamat email, dan token OAuth yang diperlukan untuk mengakses layanan YouTube atas izin Anda.</li>
+      <li><strong>Data akun Google (V2):</strong> token OAuth dan nama channel yang diperlukan untuk mengakses layanan YouTube atas izin Anda.</li>
       <li><strong>Data penggunaan:</strong> informasi teknis terbatas seperti log kesalahan untuk menjaga keandalan layanan.</li>
     </ul>
-    <p>Pada rilis <strong>V1 (manual-terbantu)</strong>, aplikasi tidak meminta data akun Google dan tidak memanggil Google API. Data konten disimpan secara lokal di perangkat Anda dan tidak dikirim ke server kami.</p>
+    <p>Jika Anda tidak menghubungkan akun YouTube (penggunaan V1), aplikasi tidak meminta data akun Google dan tidak memanggil Google API; data konten disimpan secara lokal di perangkat Anda dan tidak dikirim ke server kami.</p>
 
     <h2>2. Izin Google yang kami minta (V2)</h2>
     <p>Saat Anda menghubungkan akun YouTube di V2, kami meminta izin berikut melalui layar persetujuan resmi Google:</p>
     <ul>
       <li><code>youtube.upload</code> — mengunggah video ke channel Anda atas permintaan Anda.</li>
-      <li><code>youtube.readonly</code> — membaca daftar video dan statusnya di channel Anda untuk ditampilkan di aplikasi.</li>
-      <li><code>openid</code>, <code>email</code>, <code>profile</code> — masuk dengan Google (nama dan alamat email).</li>
+      <li><code>youtube.readonly</code> — membaca nama channel dan informasi channel Anda untuk ditampilkan di aplikasi.</li>
     </ul>
     <p>Anda dapat menolak atau mencabut izin kapan saja melalui <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account Permissions</a>.</p>
 
@@ -62,10 +61,10 @@
 
     <h2>5. Penyimpanan, retensi, dan keamanan</h2>
     <ul>
-      <li>Token OAuth disimpan dalam bentuk terenkripsi dan hanya digunakan untuk mengakses layanan yang telah Anda izinkan.</li>
+      <li>Token OAuth disimpan sementara di <code>sessionStorage</code> browser (hanya selama tab aktif dan tidak dikirim ke server kami) serta hanya digunakan untuk mengakses layanan yang telah Anda izinkan.</li>
       <li>Data konten disimpan selama diperlukan untuk menjalankan layanan atau hingga Anda menghapusnya.</li>
-      <li>Token akses dihapus saat Anda memutuskan koneksi akun atau mencabut izin.</li>
-      <li>Log teknis disimpan maksimal 30 hari.</li>
+      <li>Token akses dihapus saat Anda memutuskan koneksi akun, menutup tab, atau mencabut izin.</li>
+      <li>Kami tidak menjalankan server aplikasi; log teknis hosting pihak ketiga (bila ada) disimpan maksimal 30 hari.</li>
       <li>Kami menerapkan langkah teknis dan organisasi yang wajar untuk melindungi data Anda.</li>
     </ul>
 

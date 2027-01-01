@@ -18,9 +18,6 @@
     uploadBase: 'https://www.googleapis.com/upload/youtube/v3',
   }, (typeof window !== 'undefined' && window.MANAGE_STUDIO_CONFIG) || {});
   const GOOGLE_SCOPES = [
-    'openid',
-    'email',
-    'profile',
     'https://www.googleapis.com/auth/youtube.upload',
     'https://www.googleapis.com/auth/youtube.readonly',
   ].join(' ');

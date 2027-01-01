@@ -30,12 +30,12 @@
     <p class="updated">Halaman ini menjelaskan hubungan Manage Studio dengan layanan YouTube API Services untuk keperluan audit Google.</p>
 
     <div class="callout">
-      Rilis V1 belum memanggil YouTube API; bagian V2 menjelaskan rencana integrasi yang akan diaudit.
+      Rilis V2 sedang diajukan audit; YouTube API hanya dipanggil setelah pengguna menghubungkan akun dan meminta unggah.
     </div>
 
     <h2>Ringkasan</h2>
     <p>Manage Studio adalah aplikasi web untuk membantu kreator menyiapkan, menjadwalkan, dan mengelola unggahan konten YouTube. Pada rilis <strong>V1 (manual-terbantu)</strong>, aplikasi <strong>tidak meminta akses akun Google</strong> dan <strong>tidak memanggil YouTube API</strong> — seluruh data tersimpan lokal di browser pengguna.</p>
-    <p>Pada rilis <strong>V2 (rencana setelah audit)</strong>, Manage Studio akan terhubung ke akun YouTube milik pengguna melalui OAuth 2.0 untuk mengunggah video atas permintaan pengguna.</p>
+    <p>Pada rilis <strong>V2</strong>, Manage Studio terhubung ke akun YouTube milik pengguna melalui OAuth 2.0 untuk mengunggah video dan membaca nama channel atas permintaan pengguna. Integrasi ini sedang dalam proses audit Google API.</p>
 
     <h2>Izin Google yang diminta (V2)</h2>
     <div class="table-wrap">
@@ -50,11 +50,7 @@
           </tr>
           <tr>
             <td><code>youtube.readonly</code></td>
-            <td>Membaca informasi channel dan video milik pengguna (judul, status, jadwal) untuk ditampilkan di aplikasi.</td>
-          </tr>
-          <tr>
-            <td><code>openid</code>, <code>email</code>, <code>profile</code></td>
-            <td>Masuk dengan Google: nama dan alamat email untuk identitas akun di aplikasi.</td>
+            <td>Membaca nama channel dan informasi channel milik pengguna untuk ditampilkan di aplikasi.</td>
           </tr>
         </tbody>
       </table>
@@ -64,7 +60,7 @@
     <ul>
       <li>Menyimpan metadata konten yang Anda siapkan agar dapat dikelola kembali.</li>
       <li>Mengunggah video dan/atau thumbnail ke channel Anda hanya saat Anda menekan tombol unggah dan memberi izin.</li>
-      <li>Menampilkan daftar video dan statusnya di dalam aplikasi.</li>
+      <li>Menampilkan nama channel yang terhubung di dalam aplikasi.</li>
     </ul>
 
     <h2>Apa yang tidak kami lakukan</h2>
